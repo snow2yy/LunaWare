@@ -26,7 +26,6 @@ local ShowFOV = false
 local FOVRadius = 150
 
 local ESPEnabled = false
-local ESPTeamCheck = false
 local ESPColor = Color3.fromRGB(255, 255, 255)
 local ESPFillAlpha = 0.45
 
@@ -149,7 +148,6 @@ TabCombat:Slider({
 })
 
 TabVisuals:Toggle({ Title = "Enable ESP", Value = false, Callback = function(v) ESPEnabled = v end })
-TabVisuals:Toggle({ Title = "ESP Team Check", Value = false, Callback = function(v) ESPTeamCheck = v end })
 
 TabSettings:Button({
     Title = "Discord",
@@ -195,11 +193,6 @@ RunService.RenderStepped:Connect(function()
         local hrp = char and char:FindFirstChild("HumanoidRootPart")
 
         if ESPEnabled and char and hum and hum.Health > 0 and hrp then
-            if ESPTeamCheck and player.Team ~= nil and player.Team == LocalPlayer.Team then
-                for _, obj in pairs(data) do obj.Visible = false end
-                continue
-            end
-
             local hrpPos, onScreen = Camera:WorldToViewportPoint(hrp.Position)
 
             if onScreen then
