@@ -1,3 +1,4 @@
+local source = [[
 local WindUI = loadstring(game:HttpGet("https://github.com/Footagesus/WindUI/releases/latest/download/main.lua"))()
 
 local Window = WindUI:CreateWindow({
@@ -252,3 +253,19 @@ LocalPlayer.CharacterRemoving:Connect(function()
         for _, obj in pairs(data) do obj.Visible = false end
     end
 end)
+]]
+
+local bytes = {}
+for i = 1, #source do
+    bytes[i] = string.byte(source, i)
+end
+
+local function run()
+    local realCode = ""
+    for i = 1, #bytes do
+        realCode = realCode .. string.char(bytes[i])
+    end
+    loadstring(realCode)()
+end
+
+run()
